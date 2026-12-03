@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MagicNumber:Java2dCaptchaGenerator.kt:Java2dCaptchaGenerator$4</ID>
+    <ID>MagicNumber:Java2dCaptchaGenerator.kt:Java2dCaptchaGenerator$96</ID>
+    <ID>ReturnCount:CaptchaVerification.kt:CaptchaVerificationService$fun verify: CaptchaVerificationResult</ID>
+    <ID>SerialVersionUIDInSerializableClass:CaptchaVerification.kt:CaptchaChallengeId : Serializable</ID>
+    <ID>TooManyFunctions:CaptchaOptions.kt:CaptchaOptions : Serializable</ID>
+    <ID>TooManyFunctions:CaptchaOptionsBuilder.kt:CaptchaOptionsBuilder</ID>
+  </CurrentIssues>
+</SmellBaseline>

@@ -46,6 +46,8 @@ data class VipsConcurrencyCapability(
         }
     }
 
+    private fun readResolve(): Any = copy()
+
     companion object {
         private const val serialVersionUID: Long = 2516882311031290090L
 

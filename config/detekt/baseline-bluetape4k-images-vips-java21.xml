@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:JVipsRuntime.kt:JVipsRuntime$override fun init</ID>
+    <ID>MagicNumber:JVipsImageSupport.kt:1024</ID>
+    <ID>MagicNumber:JVipsImageSupport.kt:12</ID>
+    <ID>MagicNumber:JVipsImageSupport.kt:4</ID>
+    <ID>MagicNumber:JVipsImageSupport.kt:8</ID>
+    <ID>ReturnCount:JVipsImageSupport.kt:@OptIn(VipsIncubatingApi::class) private fun ByteArray.detectAllowedFormat: VipsImageFormat?</ID>
+    <ID>ReturnCount:JVipsImageSupport.kt:private fun ByteArray.regionMatches: Boolean</ID>
+    <ID>ReturnCount:JVipsImageSupport.kt:private fun ByteArray.startsWith: Boolean</ID>
+    <ID>ReturnCount:JVipsImageTest.kt:JVipsImageTest$private fun ByteArray.regionMatches: Boolean</ID>
+    <ID>ReturnCount:JVipsImageTest.kt:JVipsImageTest$private fun ByteArray.startsWith: Boolean</ID>
+    <ID>ReturnCount:JVipsNativeLibrarySupport.kt:JVipsNativeLibrarySupport$fun loadBundledLibTiffIfNeeded</ID>
+    <ID>ReturnCount:JVipsRuntime.kt:JVipsRuntime$override fun smokeTestCodec: VipsCodecSmokeResult</ID>
+    <ID>ReturnCount:JVipsWriterTest.kt:JVipsWriterTest$private fun ByteArray.regionMatches: Boolean</ID>
+    <ID>ReturnCount:JVipsWriterTest.kt:JVipsWriterTest$private fun ByteArray.startsWith: Boolean</ID>
+    <ID>SwallowedException:JVipsRuntime.kt:JVipsRuntime$e: Exception</ID>
+    <ID>SwallowedException:JVipsRuntime.kt:JVipsRuntime$e: VipsDecodeException</ID>
+    <ID>SwallowedException:JVipsRuntime.kt:JVipsRuntime$e: VipsEncodeException</ID>
+    <ID>ThrowsCount:JVipsImage.kt:JVipsImage$override fun toBytes: ByteArray</ID>
+    <ID>ThrowsCount:JVipsImage.kt:JVipsImage$override fun writeTo</ID>
+    <ID>ThrowsCount:JVipsImageSupport.kt:private fun decodeAndCheckPixels: VipsImageApi</ID>
+    <ID>ThrowsCount:JVipsRuntime.kt:JVipsRuntime$override fun init</ID>
+    <ID>TooGenericExceptionCaught:JVipsImage.kt:JVipsImage$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:JVipsImageSupport.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:JVipsRuntime.kt:JVipsRuntime$e: Error</ID>
+    <ID>TooGenericExceptionCaught:JVipsRuntime.kt:JVipsRuntime$e: Exception</ID>
+    <ID>TooManyFunctions:JVipsImageSupport.kt:io.bluetape4k.images.vips.java21.JVipsImageSupport.kt</ID>
+  </CurrentIssues>
+</SmellBaseline>

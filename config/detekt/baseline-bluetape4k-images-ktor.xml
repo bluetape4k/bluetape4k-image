@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ThrowsCount:ImageThumbnailKtorRoutes.kt:fun Route.bluetape4kImageThumbnailRoutes</ID>
+    <ID>ThrowsCount:ImageThumbnailKtorRoutes.kt:private suspend fun ApplicationCall.receiveImageUpload: ByteArray</ID>
+    <ID>TooGenericExceptionCaught:ImageThumbnailKtorRoutes.kt:e: RuntimeException</ID>
+  </CurrentIssues>
+</SmellBaseline>

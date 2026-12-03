@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MagicNumber:VipsEncodeOptions.kt:VipsEncodeOptions$100</ID>
+    <ID>MagicNumber:VipsEncodeOptions.kt:VipsEncodeOptions$9</ID>
+    <ID>MaxLineLength:VipsIncubatingApi.kt:VipsIncubatingApi$message = "This Vips codec capability API is incubating and may change without binary compatibility guarantees. Use @OptIn(VipsIncubatingApi::class) to acknowledge it."</ID>
+    <ID>SerialVersionUIDInSerializableClass:VipsEncodeOptions.kt:VipsEncodeOptions.Companion$@JvmStatic private val serialVersionUID: Long = 1L</ID>
+    <ID>TooManyFunctions:VipsCodecCapabilityReport.kt:VipsCodecCapabilityReport : Serializable</ID>
+  </CurrentIssues>
+</SmellBaseline>

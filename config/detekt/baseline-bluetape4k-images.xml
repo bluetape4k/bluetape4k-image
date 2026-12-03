@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:ImageMetadataReport.kt:width != null &amp;&amp; height != null &amp;&amp; width > 0 &amp;&amp; height > 0</ID>
+    <ID>ComplexCondition:MedianCutQuantizer.kt:MedianCutQuantizer$!ignoreWhite || !(r > 250 &amp;&amp; g > 250 &amp;&amp; b > 250)</ID>
+    <ID>ComplexCondition:PerspectiveTransform.kt:srcX &lt; 0.0 || srcY &lt; 0.0 || srcX > maxX || srcY > maxY</ID>
+    <ID>ComplexCondition:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$value.appliedActions.size > limits.maxActions || value.failures.size > limits.maxFailures || value.redactions.size > limits.maxRedactions || value.strippedMetadataCategories.size > limits.maxMetadataEntries || value.metadataVerification.requested.size > limits.maxMetadataEntries || value.metadataVerification.sourcePresent.size > limits.maxMetadataEntries || value.metadataVerification.remaining.size > limits.maxMetadataEntries || value.failures.any { it.code.name.length > limits.maxCodeLength || it.stage.name.length > limits.maxCodeLength }</ID>
+    <ID>ComplexCondition:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$value.redactions.size > limits.maxRedactions || value.maxPixels > limits.maxPixels || (value.maxSide ?: 0) > limits.maxSide || (value.thumbnailSize?.width ?: 0) > limits.maxThumbnailSide || (value.thumbnailSize?.height ?: 0) > limits.maxThumbnailSide</ID>
+    <ID>CyclomaticComplexMethod:AutoCrop.kt:fun ImmutableImage.autoCrop: ImmutableImage</ID>
+    <ID>CyclomaticComplexMethod:MedianCutQuantizer.kt:MedianCutQuantizer$private fun splitAlongAxis: Pair&lt;ColorBox, ColorBox></ID>
+    <ID>CyclomaticComplexMethod:PerspectiveTransform.kt:fun ImmutableImage.perspectiveTransform: ImmutableImage</ID>
+    <ID>CyclomaticComplexMethod:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun &lt;T: Any> decodeEnvelope: T</ID>
+    <ID>CyclomaticComplexMethod:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun &lt;T: Any> validateDecoded</ID>
+    <ID>CyclomaticComplexMethod:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun hasTrailingData: Boolean</ID>
+    <ID>EmptyElseBlock:MedianCutQuantizer.kt:MedianCutQuantizer$if (b &lt; bMin) bMin = b</ID>
+    <ID>EmptyElseBlock:MedianCutQuantizer.kt:MedianCutQuantizer$if (g &lt; gMin) gMin = g</ID>
+    <ID>EmptyElseBlock:MedianCutQuantizer.kt:MedianCutQuantizer$if (r &lt; rMin) rMin = r</ID>
+    <ID>LargeClass:PrivacyDerivativePipelineTest.kt:PrivacyDerivativePipelineTest</ID>
+    <ID>LongMethod:AutoCrop.kt:fun ImmutableImage.autoCrop: ImmutableImage</ID>
+    <ID>LongMethod:HistogramEqualization.kt:fun ImmutableImage.clahe: ImmutableImage</ID>
+    <ID>LongMethod:PrivacyDerivativePipeline.kt:private suspend fun processOnePrivacyDerivative: PrivacyDerivativeBatchResult</ID>
+    <ID>LongMethod:SmartCrop.kt:internal fun ImmutableImage.smartCropWithBounds: SmartCropResult</ID>
+    <ID>LoopWithTooManyJumpStatements:PerspectiveTransform.kt:for</ID>
+    <ID>MagicNumber:AutoCrop.kt:255</ID>
+    <ID>MagicNumber:BatikSvgRasterizer.kt:BatikSvgRasterizer$25.4f</ID>
+    <ID>MagicNumber:BlurDetector.kt:3</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:0x42</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:0x45</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:0x46</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:0x49</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:0x50</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:0x52</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:0x57</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:0xFF</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:10</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:11</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:3</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:8</ID>
+    <ID>MagicNumber:ByteArraySignatureExtensions.kt:9</ID>
+    <ID>MagicNumber:CaptionFilterSupport.kt:20</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$0.071f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$0.098f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$0.148f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$0.257f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$0.291f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$0.368f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$0.439f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$0.504f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$0xFF</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$128f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$16</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$16f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$360f</ID>
+    <ID>MagicNumber:ColorSpaceConverter.kt:ColorSpaceConverter$8</ID>
+    <ID>MagicNumber:ColorTemperatureFilter.kt:ColorTemperatureFilter$1_000</ID>
+    <ID>MagicNumber:ColorTemperatureFilter.kt:ColorTemperatureFilter$255</ID>
+    <ID>MagicNumber:ColorTemperatureFilter.kt:ColorTemperatureFilter$40_000</ID>
+    <ID>MagicNumber:DominantColor.kt:DominantColor$255</ID>
+    <ID>MagicNumber:DominantColor.kt:DominantColorExtractor.MedianCut$30</ID>
+    <ID>MagicNumber:HashSimilarity.kt:64</ID>
+    <ID>MagicNumber:HashSimilarity.kt:HashSize.BITS_1024$1024</ID>
+    <ID>MagicNumber:HashSimilarity.kt:HashSize.BITS_1024$32</ID>
+    <ID>MagicNumber:HashSimilarity.kt:HashSize.BITS_256$16</ID>
+    <ID>MagicNumber:HashSimilarity.kt:HashSize.BITS_256$256</ID>
+    <ID>MagicNumber:HashSimilarity.kt:HashSize.BITS_64$64</ID>
+    <ID>MagicNumber:HashSimilarity.kt:HashSize.BITS_64$8</ID>
+    <ID>MagicNumber:HashSimilarity.kt:PHashSize.BITS_1024$1024</ID>
+    <ID>MagicNumber:HashSimilarity.kt:PHashSize.BITS_1024$128</ID>
+    <ID>MagicNumber:HashSimilarity.kt:PHashSize.BITS_1024$32</ID>
+    <ID>MagicNumber:HashSimilarity.kt:PHashSize.BITS_256$16</ID>
+    <ID>MagicNumber:HashSimilarity.kt:PHashSize.BITS_256$256</ID>
+    <ID>MagicNumber:HashSimilarity.kt:PHashSize.BITS_256$64</ID>
+    <ID>MagicNumber:HashSimilarity.kt:PHashSize.BITS_64$32</ID>
+    <ID>MagicNumber:HashSimilarity.kt:PHashSize.BITS_64$64</ID>
+    <ID>MagicNumber:HashSimilarity.kt:PHashSize.BITS_64$8</ID>
+    <ID>MagicNumber:HistogramEqualization.kt:0.081</ID>
+    <ID>MagicNumber:HistogramEqualization.kt:0.114</ID>
+    <ID>MagicNumber:HistogramEqualization.kt:0.169</ID>
+    <ID>MagicNumber:HistogramEqualization.kt:0.299</ID>
+    <ID>MagicNumber:HistogramEqualization.kt:0.331</ID>
+    <ID>MagicNumber:HistogramEqualization.kt:0.419</ID>
+    <ID>MagicNumber:HistogramEqualization.kt:0.5</ID>
+    <ID>MagicNumber:HistogramEqualization.kt:0.587</ID>
+    <ID>MagicNumber:HistogramEqualization.kt:128</ID>
+    <ID>MagicNumber:HistogramEqualization.kt:255</ID>
+    <ID>MagicNumber:HistogramSimilarity.kt:256.0</ID>
+    <ID>MagicNumber:HistogramSimilarity.kt:HistogramSimilarity.Bhattacharyya$256</ID>
+    <ID>MagicNumber:HistogramSimilarity.kt:HistogramSimilarity.ChiSquare$256</ID>
+    <ID>MagicNumber:HistogramSimilarity.kt:HistogramSimilarity.EarthMover$256</ID>
+    <ID>MagicNumber:HueAdjustFilter.kt:HueAdjustFilter$360f</ID>
+    <ID>MagicNumber:ImageColorSpaceExtensions.kt:3</ID>
+    <ID>MagicNumber:ImageFilterChainColorOps.kt:255</ID>
+    <ID>MagicNumber:ImageFilterChainTextOps.kt:20</ID>
+    <ID>MagicNumber:ImageSimilarity.kt:20.0</ID>
+    <ID>MagicNumber:ImageSimilarity.kt:3</ID>
+    <ID>MagicNumber:MedianBlurFilter.kt:MedianBlurFilter$3</ID>
+    <ID>MagicNumber:MedianCutQuantizer.kt:MedianCutQuantizer$125</ID>
+    <ID>MagicNumber:MedianCutQuantizer.kt:MedianCutQuantizer$250</ID>
+    <ID>MagicNumber:MedianCutQuantizer.kt:MedianCutQuantizer$255</ID>
+    <ID>MagicNumber:MssimSimilarity.kt:3</ID>
+    <ID>MagicNumber:PerspectiveTransform.kt:1e-12</ID>
+    <ID>MagicNumber:PerspectiveTransform.kt:3</ID>
+    <ID>MagicNumber:PerspectiveTransform.kt:4</ID>
+    <ID>MagicNumber:PerspectiveTransform.kt:5</ID>
+    <ID>MagicNumber:PerspectiveTransform.kt:6</ID>
+    <ID>MagicNumber:PerspectiveTransform.kt:7</ID>
+    <ID>MagicNumber:PerspectiveTransform.kt:8</ID>
+    <ID>MagicNumber:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$16</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:180.0</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:270.0</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:3</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:4</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:5</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:6</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:7</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:8</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:90.0</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:RectangleBounds$3</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:RectangleBounds$4</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:RectangleBounds$5</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:RectangleBounds$6</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:RectangleBounds$7</ID>
+    <ID>MagicNumber:PrivacyDerivativePipeline.kt:RectangleBounds$8</ID>
+    <ID>MagicNumber:RasterUtils.kt:0xFF</ID>
+    <ID>MagicNumber:RasterUtils.kt:16</ID>
+    <ID>MagicNumber:RasterUtils.kt:24</ID>
+    <ID>MagicNumber:RasterUtils.kt:8</ID>
+    <ID>MagicNumber:Rotation.kt:180</ID>
+    <ID>MagicNumber:Rotation.kt:1e-9</ID>
+    <ID>MagicNumber:Rotation.kt:270</ID>
+    <ID>MagicNumber:Rotation.kt:90</ID>
+    <ID>MagicNumber:SimilarityInternals.kt:0.114</ID>
+    <ID>MagicNumber:SimilarityInternals.kt:0.299</ID>
+    <ID>MagicNumber:SimilarityInternals.kt:0.587</ID>
+    <ID>MagicNumber:SmartCrop.kt:0.114</ID>
+    <ID>MagicNumber:SmartCrop.kt:0.299</ID>
+    <ID>MagicNumber:SmartCrop.kt:0.587</ID>
+    <ID>MagicNumber:SmartCrop.kt:3</ID>
+    <ID>MagicNumber:SuspendGif2WebpWriter.kt:SuspendGif2WebpWriter$100</ID>
+    <ID>MagicNumber:SuspendGif2WebpWriter.kt:SuspendGif2WebpWriter$6</ID>
+    <ID>MatchingDeclarationName:BlurDetector.kt:BlurScore</ID>
+    <ID>NestedBlockDepth:MedianBlurFilter.kt:MedianBlurFilter$override fun apply</ID>
+    <ID>RethrowCaughtException:PrivacyDerivativePipeline.kt:throw e</ID>
+    <ID>ReturnCount:ByteArraySignatureExtensions.kt:fun ByteArray.hasPrefix: Boolean</ID>
+    <ID>ReturnCount:ImageBatchFlow.kt:private suspend fun processOneImage: ImageBatchResult</ID>
+    <ID>ReturnCount:ImageFormat.kt:ImageFormat.Companion$@JvmStatic fun parse: ImageFormat?</ID>
+    <ID>ReturnCount:ImageMetadataReport.kt:fun ImageMetadataReport.withBackendHeaderFields: ImageMetadataReport</ID>
+    <ID>ReturnCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun JacksonException.findCodecReason: PrivacyDerivativeCodecReason?</ID>
+    <ID>ReturnCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun hasTrailingData: Boolean</ID>
+    <ID>ReturnCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson.BoundedInputStream$override fun read: Int</ID>
+    <ID>ReturnCount:ThumbnailPipeline.kt:ThumbnailPipeline$private suspend fun processOne: ThumbnailResult</ID>
+    <ID>SwallowedException:ImageFilterChainTransformOpsTest.kt:ImageFilterChainTransformOpsTest$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:ImageMetadataReport.kt:e: Exception</ID>
+    <ID>SwallowedException:ImageMetadataReport.kt:e: IOException</ID>
+    <ID>SwallowedException:ImageMetadataReport.kt:e: IllegalArgumentException</ID>
+    <ID>SwallowedException:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$e: JacksonException</ID>
+    <ID>ThrowingExceptionFromFinally:SuspendTiffMultiPageWriter.kt:SuspendTiffMultiPageWriter$throw e</ID>
+    <ID>ThrowingExceptionFromFinally:SuspendTiffWriter.kt:SuspendTiffWriter$throw e</ID>
+    <ID>ThrowsCount:ImmutableImageSupport.kt:fun immutableExternalImageOf: ImmutableImage</ID>
+    <ID>ThrowsCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun &lt;T: Any> decode: T</ID>
+    <ID>ThrowsCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun &lt;T: Any> decodeEnvelope: T</ID>
+    <ID>ThrowsCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun &lt;T: Any> decodeRoot: T</ID>
+    <ID>ThrowsCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun &lt;T: Any> validateDecoded</ID>
+    <ID>ThrowsCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun encodeTo</ID>
+    <ID>ThrowsCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun parseSingleDocument: JsonNode</ID>
+    <ID>ThrowsCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun preflight</ID>
+    <ID>ThrowsCount:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson$private fun requireEnvelope</ID>
+    <ID>ThrowsCount:PrivacyDerivativePipeline.kt:private suspend fun processOnePrivacyDerivative: PrivacyDerivativeBatchResult</ID>
+    <ID>ThrowsCount:ThumbnailPipeline.kt:ThumbnailPipeline$private suspend fun processOne: ThumbnailResult</ID>
+    <ID>TooGenericExceptionCaught:DominantColor.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ExifData.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ImageBatchFlow.kt:e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ImageDimensionProbe.kt:exception: Exception</ID>
+    <ID>TooGenericExceptionCaught:ImageFilterChainTransformOps.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ImageMetadataReport.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ImmutableImageSupport.kt:e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PrivacyDerivativePipeline.kt:e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:SuspendTiffMultiPageWriter.kt:SuspendTiffMultiPageWriter$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:SuspendTiffWriter.kt:SuspendTiffWriter$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ThumbnailPipeline.kt:ThumbnailPipeline$e: Throwable</ID>
+    <ID>TooManyFunctions:BufferedImageSupport.kt:io.bluetape4k.images.BufferedImageSupport.kt</ID>
+    <ID>TooManyFunctions:ImageBatchFlow.kt:io.bluetape4k.images.batch.ImageBatchFlow.kt</ID>
+    <ID>TooManyFunctions:ImageFilterChainColorOps.kt:io.bluetape4k.images.filters.dsl.ImageFilterChainColorOps.kt</ID>
+    <ID>TooManyFunctions:ImageMetadataReport.kt:io.bluetape4k.images.analysis.ImageMetadataReport.kt</ID>
+    <ID>TooManyFunctions:ImageProcessingDsl.kt:ImageProcessingDsl</ID>
+    <ID>TooManyFunctions:ImmutableImageSupport.kt:io.bluetape4k.images.ImmutableImageSupport.kt</ID>
+    <ID>TooManyFunctions:PrivacyDerivativeJackson.kt:PrivacyDerivativeJackson</ID>
+    <ID>TooManyFunctions:PrivacyDerivativePipeline.kt:io.bluetape4k.images.privacy.PrivacyDerivativePipeline.kt</ID>
+    <ID>TooManyFunctions:PrivacyDerivativeSnapshots.kt:io.bluetape4k.images.privacy.PrivacyDerivativeSnapshots.kt</ID>
+    <ID>UnusedParameter:ImagePropertyTest.kt:ImagePropertyTest$label: String</ID>
+    <ID>UnusedParameter:ImageSplitterTest.kt:ImageSplitterTest$description: String</ID>
+    <ID>UnusedParameter:SuspendTiffWriterTest.kt:SuspendTiffWriterTest$tempFolder: TempFolder</ID>
+  </CurrentIssues>
+</SmellBaseline>

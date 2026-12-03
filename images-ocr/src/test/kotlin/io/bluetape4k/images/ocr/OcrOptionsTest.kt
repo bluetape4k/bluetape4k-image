@@ -118,6 +118,38 @@ class OcrOptionsTest {
     }
 
     @Test
+    fun `structured result snapshots mutable OCR collections`() {
+        val pages = mutableListOf(OcrPage(pageIndex = 0, text = "page"))
+        val blocks = mutableListOf(OcrTextBlock(pageIndex = 0, text = "block"))
+        val lines = mutableListOf(OcrTextLine(pageIndex = 0, text = "line"))
+        val words = mutableListOf(OcrWord(pageIndex = 0, text = "word"))
+        val result = OcrStructuredResult(
+            text = "recognized",
+            options = OcrOptions(),
+            pages = pages,
+            blocks = blocks,
+            lines = lines,
+            words = words,
+        )
+
+        pages.clear()
+        blocks.clear()
+        lines.clear()
+        words.clear()
+
+        result.pages shouldBeEqualTo listOf(OcrPage(pageIndex = 0, text = "page"))
+        result.blocks shouldBeEqualTo listOf(OcrTextBlock(pageIndex = 0, text = "block"))
+        result.lines shouldBeEqualTo listOf(OcrTextLine(pageIndex = 0, text = "line"))
+        result.words shouldBeEqualTo listOf(OcrWord(pageIndex = 0, text = "word"))
+
+        val copiedPages = mutableListOf(OcrPage(pageIndex = 1, text = "copied"))
+        val copied = result.copy(pages = copiedPages)
+        copiedPages.clear()
+
+        copied.pages shouldBeEqualTo listOf(OcrPage(pageIndex = 1, text = "copied"))
+    }
+
+    @Test
     fun `manual value contract keeps source compatibility while changing data reflection`() {
         val options = OcrOptions(
             languages = listOf("eng", "kor"),

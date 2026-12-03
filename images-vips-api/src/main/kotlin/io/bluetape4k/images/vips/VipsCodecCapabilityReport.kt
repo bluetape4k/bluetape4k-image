@@ -3,7 +3,9 @@ package io.bluetape4k.images.vips
 import io.bluetape4k.support.requireNotBlank
 import io.bluetape4k.support.requireNotNull
 import io.bluetape4k.support.requireNull
+import io.bluetape4k.support.hashOf
 import java.io.Serializable
+import java.util.Collections
 
 /**
  * 한 방향에 대한 native libvips codec 지원 상태입니다.
@@ -50,6 +52,8 @@ data class VipsCodecOperationCapability(
         reason?.requireNotBlank("reason")
     }
 
+    private fun readResolve(): Any = copy()
+
     companion object {
         private const val serialVersionUID: Long = 8471687250112502126L
 
@@ -92,18 +96,50 @@ data class VipsCodecOperationCapability(
  * [VipsCodecCapabilityReport.stableFormats]로 보고합니다.
  */
 @OptIn(VipsIncubatingApi::class)
-data class VipsCodecCapability(
+class VipsCodecCapability(
     val format: VipsImageFormat,
     val decode: VipsCodecOperationCapability,
     val encode: VipsCodecOperationCapability,
-    val nativeDependencies: List<String> = emptyList(),
+    nativeDependencies: List<String> = emptyList(),
 ): Serializable {
 
+    val nativeDependencies: List<String> = Collections.unmodifiableList(nativeDependencies.toList())
+
     init {
-        nativeDependencies.forEachIndexed { index, dependency ->
+        this.nativeDependencies.forEachIndexed { index, dependency ->
             dependency.requireNotBlank("nativeDependencies[$index]")
         }
     }
+
+    operator fun component1(): VipsImageFormat = format
+    operator fun component2(): VipsCodecOperationCapability = decode
+    operator fun component3(): VipsCodecOperationCapability = encode
+    operator fun component4(): List<String> = nativeDependencies
+
+    fun copy(
+        format: VipsImageFormat = this.format,
+        decode: VipsCodecOperationCapability = this.decode,
+        encode: VipsCodecOperationCapability = this.encode,
+        nativeDependencies: List<String> = this.nativeDependencies,
+    ): VipsCodecCapability = VipsCodecCapability(format, decode, encode, nativeDependencies)
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other == null) return false
+
+        return other is VipsCodecCapability &&
+                format == other.format &&
+                decode == other.decode &&
+                encode == other.encode &&
+                nativeDependencies == other.nativeDependencies
+    }
+
+    override fun hashCode(): Int = hashOf(format, decode, encode, nativeDependencies)
+
+    override fun toString(): String =
+        "VipsCodecCapability(format=$format, decode=$decode, encode=$encode, nativeDependencies=$nativeDependencies)"
+
+    private fun readResolve(): Any = copy()
 
     companion object {
         private const val serialVersionUID: Long = -4414825673788643066L
@@ -134,24 +170,28 @@ data class VipsCodecCapability(
  * @property codecs HEIF-family codec capability 목록입니다.
  * @property inspectedOperations 이 report를 위해 inspect한 native libvips operation name입니다.
  */
-data class VipsCodecCapabilityReport(
+class VipsCodecCapabilityReport(
     val backendName: String,
     val libvipsVersion: String? = null,
-    val stableFormats: Set<VipsImageFormat> = DEFAULT_STABLE_FORMATS,
-    val codecs: List<VipsCodecCapability>,
-    val inspectedOperations: Set<String> = emptySet(),
+    stableFormats: Set<VipsImageFormat> = DEFAULT_STABLE_FORMATS,
+    codecs: List<VipsCodecCapability>,
+    inspectedOperations: Set<String> = emptySet(),
 ): Serializable {
+
+    val stableFormats: Set<VipsImageFormat> = Collections.unmodifiableSet(stableFormats.toSet())
+    val codecs: List<VipsCodecCapability> = Collections.unmodifiableList(codecs.toList())
+    val inspectedOperations: Set<String> = Collections.unmodifiableSet(inspectedOperations.toSet())
 
     init {
         backendName.requireNotBlank("backendName")
         libvipsVersion?.requireNotBlank("libvipsVersion")
-        require(stableFormats.containsAll(DEFAULT_STABLE_FORMATS)) {
+        require(this.stableFormats.containsAll(DEFAULT_STABLE_FORMATS)) {
             "stableFormats must include JPEG, PNG, and WEBP"
         }
-        inspectedOperations.forEachIndexed { index, operation ->
+        this.inspectedOperations.forEachIndexed { index, operation ->
             operation.requireNotBlank("inspectedOperations[$index]")
         }
-        require(codecs.map { it.format }.toSet().size == codecs.size) {
+        require(this.codecs.map { it.format }.toSet().size == this.codecs.size) {
             "codecs must not contain duplicate formats"
         }
     }
@@ -170,6 +210,52 @@ data class VipsCodecCapabilityReport(
     fun codec(format: VipsImageFormat): VipsCodecCapability =
         codecs.firstOrNull { it.format == format }
             ?: throw IllegalArgumentException("No codec capability for $format")
+
+    operator fun component1(): String = backendName
+    operator fun component2(): String? = libvipsVersion
+    operator fun component3(): Set<VipsImageFormat> = stableFormats
+    operator fun component4(): List<VipsCodecCapability> = codecs
+    operator fun component5(): Set<String> = inspectedOperations
+
+    fun copy(
+        backendName: String = this.backendName,
+        libvipsVersion: String? = this.libvipsVersion,
+        stableFormats: Set<VipsImageFormat> = this.stableFormats,
+        codecs: List<VipsCodecCapability> = this.codecs,
+        inspectedOperations: Set<String> = this.inspectedOperations,
+    ): VipsCodecCapabilityReport = VipsCodecCapabilityReport(
+        backendName,
+        libvipsVersion,
+        stableFormats,
+        codecs,
+        inspectedOperations,
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other == null) return false
+
+        return other is VipsCodecCapabilityReport &&
+                backendName == other.backendName &&
+                libvipsVersion == other.libvipsVersion &&
+                stableFormats == other.stableFormats &&
+                codecs == other.codecs &&
+                inspectedOperations == other.inspectedOperations
+    }
+
+    override fun hashCode(): Int = hashOf(
+        backendName,
+        libvipsVersion,
+        stableFormats,
+        codecs,
+        inspectedOperations,
+    )
+
+    override fun toString(): String =
+        "VipsCodecCapabilityReport(backendName=$backendName, libvipsVersion=$libvipsVersion, " +
+                "stableFormats=$stableFormats, codecs=$codecs, inspectedOperations=$inspectedOperations)"
+
+    private fun readResolve(): Any = copy()
 
     companion object {
         private const val serialVersionUID: Long = -6234628369549391519L
@@ -201,6 +287,8 @@ data class VipsCodecSmokeResult(
             failureReason.requireNotNull { "failureStage requires failureReason" }
         }
     }
+
+    private fun readResolve(): Any = copy()
 
     /** decode와 encode stage가 모두 완료되면 `true`입니다. */
     val succeeded: Boolean

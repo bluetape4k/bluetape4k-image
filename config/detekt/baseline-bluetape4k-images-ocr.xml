@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:TiffMultiPageOcr.kt:TiffMultiPageOcr$private fun preflight: List&lt;PageMetadata></ID>
+    <ID>MagicNumber:TesseractOcrEngine.kt:100.0</ID>
+    <ID>MagicNumber:TiffMultiPageOcr.kt:TiffMultiPageOcrLimits$1024L</ID>
+    <ID>ThrowsCount:TesseractOcrEngine.kt:TesseractOcrEngine$private fun createConfiguredTesseract: TesseractClient</ID>
+    <ID>ThrowsCount:TesseractOcrEngine.kt:TesseractOcrEngine$private fun recognizeText: String</ID>
+    <ID>ThrowsCount:TiffMultiPageOcr.kt:TiffMultiPageOcr$fun recognize: OcrStructuredResult</ID>
+    <ID>ThrowsCount:TiffMultiPageOcr.kt:TiffMultiPageOcr$private fun openSession: TiffImageSession</ID>
+    <ID>ThrowsCount:TiffMultiPageOcr.kt:TiffMultiPageOcr$private fun preflight: List&lt;PageMetadata></ID>
+    <ID>ThrowsCount:TiffMultiPageOcr.kt:TiffMultiPageOcr$private fun processPage: OcrStructuredResult</ID>
+    <ID>ThrowsCount:TiffMultiPageOcr.kt:TiffMultiPageOcr$private fun validateDecodedImage</ID>
+    <ID>ThrowsCount:TiffMultiPageOcr.kt:TiffMultiPageOcr$suspend fun suspendRecognize: OcrStructuredResult</ID>
+    <ID>TooGenericExceptionCaught:TesseractOcrEngine.kt:TesseractOcrEngine$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:TiffMultiPageOcr.kt:DefaultTiffImageInput$error: Throwable</ID>
+    <ID>TooGenericExceptionCaught:TiffMultiPageOcr.kt:DefaultTiffImageInputFactory$error: Throwable</ID>
+    <ID>TooGenericExceptionCaught:TiffMultiPageOcr.kt:TiffImageSession$error: Throwable</ID>
+    <ID>TooGenericExceptionCaught:TiffMultiPageOcr.kt:TiffMultiPageOcr$cleanup: Throwable</ID>
+    <ID>TooGenericExceptionCaught:TiffMultiPageOcr.kt:TiffMultiPageOcr$e: Exception</ID>
+    <ID>TooManyFunctions:OcrOptions.kt:OcrOptions : Serializable</ID>
+    <ID>TooManyFunctions:TiffMultiPageOcr.kt:TiffMultiPageOcr</ID>
+  </CurrentIssues>
+</SmellBaseline>
