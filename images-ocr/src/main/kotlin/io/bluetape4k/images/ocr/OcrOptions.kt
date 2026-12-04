@@ -266,18 +266,64 @@ data class OcrResult(
  * - [blocks], [lines], [words]는 [OcrOptions.structuredDetail]와 engine support에 따라 채워집니다.
  * - confidence 또는 bounding-box data가 없으면 `null`로 유지됩니다.
  */
-data class OcrStructuredResult(
+class OcrStructuredResult(
     val text: String,
     val options: OcrOptions,
-    val pages: List<OcrPage>,
-    val blocks: List<OcrTextBlock> = emptyList(),
-    val lines: List<OcrTextLine> = emptyList(),
-    val words: List<OcrWord> = emptyList(),
+    pages: List<OcrPage>,
+    blocks: List<OcrTextBlock> = emptyList(),
+    lines: List<OcrTextLine> = emptyList(),
+    words: List<OcrWord> = emptyList(),
 ): Serializable {
 
+    val pages: List<OcrPage> = Collections.unmodifiableList(pages.toList())
+    val blocks: List<OcrTextBlock> = Collections.unmodifiableList(blocks.toList())
+    val lines: List<OcrTextLine> = Collections.unmodifiableList(lines.toList())
+    val words: List<OcrWord> = Collections.unmodifiableList(words.toList())
+
     init {
-        pages.requireNotEmpty("pages")
+        this.pages.requireNotEmpty("pages")
     }
+
+    operator fun component1(): String = text
+    operator fun component2(): OcrOptions = options
+    operator fun component3(): List<OcrPage> = pages
+    operator fun component4(): List<OcrTextBlock> = blocks
+    operator fun component5(): List<OcrTextLine> = lines
+    operator fun component6(): List<OcrWord> = words
+
+    fun copy(
+        text: String = this.text,
+        options: OcrOptions = this.options,
+        pages: List<OcrPage> = this.pages,
+        blocks: List<OcrTextBlock> = this.blocks,
+        lines: List<OcrTextLine> = this.lines,
+        words: List<OcrWord> = this.words,
+    ): OcrStructuredResult = OcrStructuredResult(
+        text,
+        options,
+        pages,
+        blocks,
+        lines,
+        words,
+    )
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other == null) return false
+
+        return other is OcrStructuredResult &&
+                text == other.text &&
+                options == other.options &&
+                pages == other.pages &&
+                blocks == other.blocks &&
+                lines == other.lines &&
+                words == other.words
+    }
+
+    override fun hashCode(): Int = hashOf(text, options, pages, blocks, lines, words)
+
+    override fun toString(): String =
+        "OcrStructuredResult(text=$text, options=$options, pages=$pages, blocks=$blocks, lines=$lines, words=$words)"
 
     private fun readResolve(): Any = copy()
 

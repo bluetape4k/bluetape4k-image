@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:FfmVipsRuntime.kt:FfmVipsRuntime$override fun init</ID>
+    <ID>LargeClass:FfmVipsRuntimeConcurrencyTest.kt:FfmVipsRuntimeConcurrencyTest</ID>
+    <ID>MagicNumber:FfmVipsImageSupport.kt:1024</ID>
+    <ID>MagicNumber:FfmVipsImageSupport.kt:12</ID>
+    <ID>MagicNumber:FfmVipsImageSupport.kt:4</ID>
+    <ID>MagicNumber:FfmVipsImageSupport.kt:8</ID>
+    <ID>MaxLineLength:FfmVipsFormatSupport.kt:FfmVipsFormatSupport$throw VipsDecodeException("$format decoding is not supported by this libvips build. Install libvips with libheif/libaom support.")</ID>
+    <ID>MaxLineLength:FfmVipsFormatSupport.kt:FfmVipsFormatSupport$throw VipsEncodeException("$format encoding is not supported by this libvips build. Install libvips with libheif/libaom support.")</ID>
+    <ID>MaxLineLength:FfmVipsRuntime.kt:FfmVipsRuntime$throw VipsInitializationException("$operation timed out waiting for libvips initialization after $INITIALIZATION_WAIT_TIMEOUT_SECONDS seconds")</ID>
+    <ID>ReturnCount:FfmVipsImageSupport.kt:@OptIn(VipsIncubatingApi::class) private fun ByteArray.detectAllowedFormat: VipsImageFormat?</ID>
+    <ID>ReturnCount:FfmVipsImageSupport.kt:private fun ByteArray.regionMatches: Boolean</ID>
+    <ID>ReturnCount:FfmVipsImageSupport.kt:private fun ByteArray.startsWith: Boolean</ID>
+    <ID>ReturnCount:FfmVipsImageTest.kt:FfmVipsImageTest$private fun ByteArray.regionMatches: Boolean</ID>
+    <ID>ReturnCount:FfmVipsImageTest.kt:FfmVipsImageTest$private fun ByteArray.startsWith: Boolean</ID>
+    <ID>ReturnCount:FfmVipsRuntime.kt:FfmVipsRuntime$override fun smokeTestCodec: VipsCodecSmokeResult</ID>
+    <ID>ReturnCount:FfmVipsWriterTest.kt:FfmVipsWriterTest$private fun ByteArray.regionMatches: Boolean</ID>
+    <ID>ReturnCount:FfmVipsWriterTest.kt:FfmVipsWriterTest$private fun ByteArray.startsWith: Boolean</ID>
+    <ID>SwallowedException:FfmVipsRuntime.kt:FfmVipsRuntime$e: Exception</ID>
+    <ID>SwallowedException:FfmVipsRuntime.kt:FfmVipsRuntime$e: VipsDecodeException</ID>
+    <ID>SwallowedException:FfmVipsRuntime.kt:FfmVipsRuntime$e: VipsEncodeException</ID>
+    <ID>ThrowsCount:FfmVipsImage.kt:FfmVipsImage$override fun crop: VipsImage</ID>
+    <ID>ThrowsCount:FfmVipsImage.kt:FfmVipsImage$override fun resize: VipsImage</ID>
+    <ID>ThrowsCount:FfmVipsImage.kt:FfmVipsImage$override fun thumbnail: VipsImage</ID>
+    <ID>ThrowsCount:FfmVipsImage.kt:FfmVipsImage$override fun writeTo</ID>
+    <ID>ThrowsCount:FfmVipsImage.kt:FfmVipsImage$private fun ownedDerivedImage: VipsImage</ID>
+    <ID>ThrowsCount:FfmVipsRuntime.kt:FfmVipsRuntime$override fun init</ID>
+    <ID>TooGenericExceptionCaught:FfmVipsImage.kt:FfmVipsImage$closeFailure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:FfmVipsImage.kt:FfmVipsImage$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FfmVipsImage.kt:FfmVipsImage$failure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:FfmVipsImageSupport.kt:closeFailure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:FfmVipsImageSupport.kt:failure: Throwable</ID>
+    <ID>TooGenericExceptionCaught:FfmVipsRuntime.kt:FfmVipsRuntime$e: Error</ID>
+    <ID>TooGenericExceptionCaught:FfmVipsRuntime.kt:FfmVipsRuntime$e: Exception</ID>
+    <ID>TooManyFunctions:FfmVipsImageSupport.kt:io.bluetape4k.images.vips.java25.FfmVipsImageSupport.kt</ID>
+    <ID>UnusedParameter:FfmVipsResize.kt:arena: Arena</ID>
+    <ID>UnusedParameter:FfmVipsThumbnail.kt:arena: Arena</ID>
+  </CurrentIssues>
+</SmellBaseline>

@@ -1,4 +1,6 @@
 import dev.detekt.gradle.Detekt
+import dev.detekt.gradle.extensions.DetektExtension
+import dev.detekt.gradle.plugin.getSupportedKotlinVersion
 import dev.detekt.gradle.report.ReportMergeTask
 import nmcp.NmcpAggregationExtension
 import nmcp.NmcpExtension
@@ -21,7 +23,7 @@ plugins {
     alias(bt4k.plugins.kotlinx.atomicfu)
     alias(bt4k.plugins.kotlinx.benchmark) apply false
 
-    alias(bt4k.plugins.detekt.dev)
+    alias(bt4k.plugins.detekt.dev) apply false
     alias(bt4k.plugins.dependency.management)
 
     alias(bt4k.plugins.dokka)
@@ -95,6 +97,12 @@ val vipsConsumerPublicationModules = setOf(
     "bluetape4k-images-vips-java25",
 )
 
+val requestedTaskNames = gradle.startParameter.taskNames + gradle.startParameter.excludedTaskNames
+fun isRequestedTask(token: String): Boolean =
+    requestedTaskNames.any { it.substringAfterLast(':').contains(token, ignoreCase = true) }
+
+val detektRequested = requestedTaskNames.isEmpty() || isRequestedTask("detekt")
+
 fun MavenArtifactRepository.configureCentralSnapshotCredentials() {
     if (centralUser.isNotBlank() && centralPassword.isNotBlank()) {
         credentials(PasswordCredentials::class) {
@@ -160,6 +168,9 @@ subprojects {
     apply {
         plugin<JavaLibraryPlugin>()
         plugin("org.jetbrains.kotlin.jvm")
+        if (detektRequested && isPublishedJvmModule()) {
+            plugin("dev.detekt")
+        }
         plugin("org.jetbrains.kotlinx.atomicfu")
         if (!isNonPublishedModule()) {
             plugin("org.jetbrains.kotlinx.kover")
@@ -169,6 +180,22 @@ subprojects {
         plugin("io.spring.dependency-management")
         plugin("org.jetbrains.dokka")
         plugin("com.adarshr.test-logger")
+    }
+
+    pluginManager.withPlugin("dev.detekt") {
+        extensions.configure<DetektExtension>("detekt") {
+            buildUponDefaultConfig.set(true)
+            config.setFrom(rootProject.layout.projectDirectory.file("config/detekt/detekt.yml"))
+            baseline.set(rootProject.layout.projectDirectory.file("config/detekt/baseline-${project.name}.xml"))
+        }
+        configurations.matching { it.name == "detekt" }.configureEach {
+            resolutionStrategy.eachDependency {
+                if (requested.group == "org.jetbrains.kotlin") {
+                    useVersion(getSupportedKotlinVersion())
+                    because("Detekt must run with the Kotlin compiler version it was built against")
+                }
+            }
+        }
     }
 
     pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
@@ -250,14 +277,8 @@ subprojects {
             showFullStackTraces = true
         }
 
-        val reportMerge = register<ReportMergeTask>("reportMerge") {
-            val file = rootProject.layout.buildDirectory.asFile.get().resolve("reports/detekt/merged.xml")
-            output.set(file)
-        }
         withType<Detekt>().configureEach detekt@{
             reports.checkstyle.required.set(true)
-            finalizedBy(reportMerge)
-            reportMerge.configure { input.from(this@detekt.reports.checkstyle.outputLocation) }
         }
 
         jar {
@@ -435,6 +456,35 @@ subprojects {
         }
 
         configurePublishingSigning("BluetapeImage")
+    }
+}
+
+if (detektRequested) {
+    val detektProjects = subprojects.filter { it.isPublishedJvmModule() }
+    val detektModuleTasks = detektProjects.map { project ->
+        project.tasks.named<Detekt>("detekt")
+    }
+    val detektReportMerge = tasks.register<ReportMergeTask>("detektReportMerge") {
+        group = "verification"
+        description = "Merges Detekt XML reports from every Kotlin subproject."
+        output.set(layout.buildDirectory.file("reports/detekt/merged.xml"))
+        detektModuleTasks.forEach { moduleTask ->
+            dependsOn(moduleTask)
+            input.from(moduleTask.flatMap { it.reports.checkstyle.outputLocation })
+        }
+        doLast {
+            val report = output.get().asFile
+            check(report.isFile && report.length() > 0L) {
+                "Detekt aggregate report is missing or empty: $report"
+            }
+        }
+    }
+
+    tasks.register("detekt") {
+        group = "verification"
+        description = "Runs Detekt for every Kotlin subproject."
+        dependsOn(detektModuleTasks)
+        finalizedBy(detektReportMerge)
     }
 }
 

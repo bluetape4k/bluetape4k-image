@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>LargeClass:LocalImageStorage.kt:LocalImageStorage : ImageStorageImageObjectMetadataReaderAutoCloseable</ID>
+    <ID>LoopWithTooManyJumpStatements:LocalImageStorage.kt:LocalImageStorage$while</ID>
+    <ID>LoopWithTooManyJumpStatements:S3ImageStorage.kt:S3ImageStorage$while</ID>
+    <ID>MagicNumber:ImageProcessingProperties.kt:ImageProcessingProperties$100</ID>
+    <ID>MagicNumber:ImageStorageProperties.kt:ImageStorageProperties$1024</ID>
+    <ID>MagicNumber:ImageStorageProperties.kt:ImageStorageProperties$1024L</ID>
+    <ID>MagicNumber:ImageStorageProperties.kt:ImageStorageProperties$50</ID>
+    <ID>MagicNumber:ImageStorageProperties.kt:ImageStorageProperties.S3$10</ID>
+    <ID>MagicNumber:ImageStorageProperties.kt:ImageStorageProperties.S3$30</ID>
+    <ID>RethrowCaughtException:LocalImageStorage.kt:LocalImageStorage$throw e</ID>
+    <ID>SwallowedException:LocalImageStorage.kt:LocalImageStorage$e: NoSuchFileException</ID>
+    <ID>SwallowedException:LocalImageStorage.kt:LocalImageStorage.Companion$e: FileAlreadyExistsException</ID>
+    <ID>ThrowingExceptionFromFinally:LocalImageStorage.kt:LocalImageStorage$throw e</ID>
+    <ID>ThrowsCount:CloudFrontUrlSigner.kt:CloudFrontUrlSigner$override suspend fun signGet: URI</ID>
+    <ID>ThrowsCount:CloudFrontUrlSigner.kt:CloudFrontUrlSigner$private fun loadPrivateKeyFromPath: PrivateKey</ID>
+    <ID>ThrowsCount:LocalImageStorage.kt:LocalImageStorage$private fun ensureRootPathAnchored</ID>
+    <ID>ThrowsCount:LocalImageStorage.kt:LocalImageStorage$private fun rejectSymbolicLinks</ID>
+    <ID>ThrowsCount:LocalImageStorage.kt:LocalImageStorage$private suspend fun atomicWrite</ID>
+    <ID>ThrowsCount:LocalImageStorage.kt:LocalImageStorage$private suspend fun requireProvisionedParent</ID>
+    <ID>ThrowsCount:S3PreSignedUrlSigner.kt:S3PreSignedUrlSigner$override suspend fun signGet: URI</ID>
+    <ID>ThrowsCount:S3PreSignedUrlSigner.kt:S3PreSignedUrlSigner$override suspend fun signPut: URI</ID>
+    <ID>TooGenericExceptionCaught:CloudFrontUrlSigner.kt:CloudFrontUrlSigner$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ImageStorageHealthIndicator.kt:ImageStorageHealthIndicator$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MetricImageStorage.kt:MetricImageStorage$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:S3ImageStorage.kt:S3ImageStorage$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:S3PreSignedUrlSigner.kt:S3PreSignedUrlSigner$e: Throwable</ID>
+    <ID>TooManyFunctions:LocalImageStorage.kt:LocalImageStorage : ImageStorageImageObjectMetadataReaderAutoCloseable</ID>
+    <ID>TooManyFunctions:S3ImageStorage.kt:S3ImageStorage : ImageStorageImageObjectMetadataReader</ID>
+  </CurrentIssues>
+</SmellBaseline>

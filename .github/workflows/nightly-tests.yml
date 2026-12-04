@@ -73,6 +73,9 @@ jobs:
             [ $attempt -lt 5 ] && sleep 30 || exit 1
           done
 
+      - name: Verify Detekt aggregate report
+        run: test -s build/reports/detekt/merged.xml
+
       - name: Upload detekt report
         if: always()
         uses: actions/upload-artifact@v7

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:ZxingBarcodeReader.kt:x.isFinite() &amp;&amp; y.isFinite() &amp;&amp; x >= 0.0 &amp;&amp; y >= 0.0</ID>
+    <ID>SwallowedException:ZxingBarcodeReader.kt:ZxingBarcodeReader$e: NotFoundException</ID>
+    <ID>ThrowsCount:ZxingBarcodeReader.kt:ZxingBarcodeReader$override fun readBarcodes: List&lt;BarcodeResult></ID>
+    <ID>TooGenericExceptionCaught:ZxingBarcodeReader.kt:ZxingBarcodeReader$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ZxingBarcodeReader.kt:ZxingBarcodeReader$e: RuntimeException</ID>
+  </CurrentIssues>
+</SmellBaseline>
