@@ -100,19 +100,75 @@ require(smoke.succeeded) { smoke.failureReason.orEmpty() }
 
 ## 사용 예시
 
-### 초기화 및 이미지 로드
+이 API 모듈은 런타임 싱글턴이나 이미지 factory를 제공하지 않습니다. 소비자
+애플리케이션에서 백엔드 하나를 선택한 뒤, 이 모듈에만 의존하는 코드에는
+런타임과 이미지 loader를 주입하십시오.
+
+### 백엔드 선택
+
+provider는 정확히 하나만 선택합니다. provider artifact가 공유 API를
+transitive로 노출하므로 애플리케이션 코드가 runtime이나 factory를 직접
+import할 때는 `implementation`을 사용합니다. native libvips prerequisite는
+백엔드마다 다릅니다. macOS에서는 `brew install vips`를 실행하고, Java 25
+FFM 백엔드는 `--enable-native-access=ALL-UNNAMED`도 필요합니다. JVips
+artifact는 호환성을 위해 `java21` 이름을 유지하며 Linux native library를
+번들하지만 시스템 shared-library prerequisite는 별도로 필요합니다.
+
+```kotlin
+// vips-ffm provider (Java 25)
+dependencies {
+    implementation("io.github.bluetape4k.image:bluetape4k-images-vips-java25:${version}")
+}
+
+import io.bluetape4k.images.vips.VipsImage
+import io.bluetape4k.images.vips.VipsRuntime
+import io.bluetape4k.images.vips.java25.FfmVipsRuntime
+import io.bluetape4k.images.vips.java25.ffmVipsImageOf
+import java.nio.file.Path
+
+val runtime: VipsRuntime = FfmVipsRuntime
+val loadImage: (Path) -> VipsImage = { path -> ffmVipsImageOf(path) }
+runtime.init(maxPixels = 150_000_000L)
+// JVM 실행 시 --enable-native-access=ALL-UNNAMED 플래그를 추가합니다.
+```
+
+```kotlin
+// JVips JNI provider (Java 25, legacy java21 artifact name)
+dependencies {
+    implementation("io.github.bluetape4k.image:bluetape4k-images-vips-java21:${version}")
+}
+
+import io.bluetape4k.images.vips.VipsImage
+import io.bluetape4k.images.vips.VipsRuntime
+import io.bluetape4k.images.vips.java21.JVipsRuntime
+import io.bluetape4k.images.vips.java21.vipsImageOf as jvipsImageOf
+import java.nio.file.Path
+
+val runtime: VipsRuntime = JVipsRuntime
+val loadImage: (Path) -> VipsImage = { path -> jvipsImageOf(path) }
+runtime.init(concurrency = 4, maxPixels = 150_000_000L)
+```
+
+두 provider 모두 macOS에서는 다음 native prerequisite를 먼저 설치해야
+합니다.
+
+```bash
+brew install vips
+```
+
+아래 예시는 선택한 adapter의 `runtime`과 `loadImage`가 scope에 있다고
+가정합니다. 애플리케이션 시작 시 런타임을 한 번만 초기화하고, JVM 종료
+훅에서만 종료하십시오.
+
+### 선택한 백엔드로 이미지 로드
 
 ```kotlin
 import io.bluetape4k.images.vips.*
 import java.nio.file.Paths
 import kotlin.use
 
-// libvips 런타임 초기화 (프로세스당 1회)
-val runtime = vipsRuntimeOf()
-runtime.init(concurrency = 4, maxPixels = 150_000_000L)
-
 // 이미지 로드 및 처리
-vipsImageOf(Paths.get("input.jpg")).use { image ->
+loadImage(Paths.get("input.jpg")).use { image ->
     println("너비: ${image.width}, 높이: ${image.height}, 채널: ${image.bands}")
     
     // 리사이즈
@@ -130,7 +186,7 @@ Runtime.getRuntime().addShutdownHook(Thread { runtime.shutdown() })
 import io.bluetape4k.images.vips.*
 import java.nio.file.Paths
 
-vipsImageOf(Paths.get("photo.jpg")).use { image ->
+loadImage(Paths.get("photo.jpg")).use { image ->
     // 썸네일 (비율 유지, 800px 맞춤)
     val thumbnail = image.thumbnail(800)
     
@@ -151,7 +207,7 @@ import io.bluetape4k.images.vips.coroutines.*
 import java.nio.file.Paths
 
 suspend fun processImageAsync(inputPath: String) {
-    vipsImageOf(Paths.get(inputPath)).use { image ->
+    loadImage(Paths.get(inputPath)).use { image ->
         val thumbnail = image.thumbnail(400)
         
         // Suspend 인코딩 (Dispatchers.IO에서 실행)
@@ -186,7 +242,7 @@ import java.nio.file.StandardOpenOption.CREATE
 import java.nio.file.StandardOpenOption.TRUNCATE_EXISTING
 import java.nio.file.StandardOpenOption.WRITE
 
-vipsImageOf(Paths.get("photo.jpg")).use { image ->
+loadImage(Paths.get("photo.jpg")).use { image ->
     // Caller-owned BufferedSink: helper는 flush만 하고 닫지 않습니다.
     File("thumb.webp").outputStream().asSink().buffered().use { sink ->
         image.thumbnail(800).use { thumb ->
@@ -216,7 +272,7 @@ Local large file은 backend `Path` 진입점을 먼저 선택하세요. 이미�
 ```kotlin
 import io.bluetape4k.images.vips.*
 
-vipsImageOf(Paths.get("large.jpg")).use { image ->
+loadImage(Paths.get("large.jpg")).use { image ->
     // 영역 크롭
     val cropped = image.crop(left = 100, top = 50, width = 400, height = 300)
     
@@ -234,7 +290,7 @@ vipsImageOf(Paths.get("large.jpg")).use { image ->
 import io.bluetape4k.images.vips.*
 
 try {
-    val image = vipsImageOf(Paths.get("image.jpg"))
+    val image = loadImage(Paths.get("image.jpg"))
     val bytes = image.toBytes(VipsImageFormat.WEBP)
 } catch (e: VipsDecodeException) {
     // 이미지 파일이 손상되었거나 미지원 포맷
@@ -260,13 +316,13 @@ try {
 
 ```kotlin
 // 좋은 예: 리소스 정리
-vipsImageOf(path).use { image ->
+loadImage(path).use { image ->
     val resized = image.resize(640, 480)
     resized.close()
 }
 
 // 나쁜 예: 리소스 누수
-val image = vipsImageOf(path)  // 네이티브 메모리 할당
+val image = loadImage(path)  // 네이티브 메모리 할당
 val resized = image.resize(640, 480)  // 정리하지 않으면 둘 다 누수
 ```
 
@@ -294,19 +350,18 @@ VipsRuntime.shutdown ()을 `@PreDestroy` 빈 메서드로 등록하지 마세요
 
 ```kotlin
 // 좋은 예: JVM 종료 훅
-Runtime.getRuntime().addShutdownHook(Thread { vipsRuntime.shutdown() })
+Runtime.getRuntime().addShutdownHook(Thread { runtime.shutdown() })
 
 // 나쁜 예: Spring @PreDestroy (devtools 리로드 시 실패)
 @Bean
 fun vipsRuntimeBean(): VipsRuntime {
-    val runtime = vipsRuntimeOf()
     runtime.init()
     return runtime
 }
 
 @PreDestroy
 fun shutdownVips() {  // 하지 마세요
-    vipsRuntime.shutdown()
+    runtime.shutdown()
 }
 ```
 
@@ -349,12 +404,10 @@ image.writeTo(userPath, format)  // 경로 탐색 가능
 
 ```kotlin
 dependencies {
-    api("io.github.bluetape4k.image:bluetape4k-images-vips-api:${version}")
-    
     // 다음 중 하나를 선택하세요:
-    runtimeOnly("io.github.bluetape4k.image:bluetape4k-images-vips-java21:${version}")  // JVips (JDK 25+, legacy artifact name)
+    implementation("io.github.bluetape4k.image:bluetape4k-images-vips-java21:${version}")  // JVips (JDK 25+, legacy artifact name)
     // 또는
-    runtimeOnly("io.github.bluetape4k.image:bluetape4k-images-vips-java25:${version}")  // vips-ffm (Java 25+)
+    implementation("io.github.bluetape4k.image:bluetape4k-images-vips-java25:${version}")  // vips-ffm (Java 25+)
 }
 ```
 
