@@ -11,9 +11,15 @@ import java.nio.file.Path
  *
  * **사용 예시:**
  * ```kotlin
- * vipsImageOf(file).use { image ->
- *     image.thumbnail(800).use { thumbnail ->
- *         thumbnail.writeTo(outputPath, VipsImageFormat.WEBP)
+ * fun processImage(
+ *     loadImage: (Path) -> VipsImage,
+ *     inputPath: Path,
+ *     outputPath: Path,
+ * ) {
+ *     loadImage(inputPath).use { image ->
+ *         image.thumbnail(800).use { thumbnail ->
+ *             thumbnail.writeTo(outputPath, VipsImageFormat.WEBP)
+ *         }
  *     }
  * }
  * ```

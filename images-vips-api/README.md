@@ -97,19 +97,74 @@ require(smoke.succeeded) { smoke.failureReason.orEmpty() }
 
 ## Usage Examples
 
-### Initialize and Load Image
+The API module does not provide a runtime singleton or an image factory. Choose
+one backend in the consuming application and inject its runtime and image
+loader into code that depends only on `images-vips-api`.
+
+### Select a Backend
+
+Choose exactly one provider. The provider artifact exposes the shared API
+transitively, so use `implementation` when application code imports its runtime
+or factory. Native libvips prerequisites are backend-specific: on macOS install
+`brew install vips`; the Java 25 FFM backend also requires
+`--enable-native-access=ALL-UNNAMED`, while the JVips artifact keeps the legacy
+`java21` name and uses bundled Linux native libraries plus their system shared
+library prerequisites.
+
+```kotlin
+// vips-ffm provider (Java 25)
+dependencies {
+    implementation("io.github.bluetape4k.image:bluetape4k-images-vips-java25:${version}")
+}
+
+import io.bluetape4k.images.vips.VipsImage
+import io.bluetape4k.images.vips.VipsRuntime
+import io.bluetape4k.images.vips.java25.FfmVipsRuntime
+import io.bluetape4k.images.vips.java25.ffmVipsImageOf
+import java.nio.file.Path
+
+val runtime: VipsRuntime = FfmVipsRuntime
+val loadImage: (Path) -> VipsImage = { path -> ffmVipsImageOf(path) }
+runtime.init(maxPixels = 150_000_000L)
+// Launch the JVM with: --enable-native-access=ALL-UNNAMED
+```
+
+```kotlin
+// JVips JNI provider (Java 25; legacy java21 artifact name)
+dependencies {
+    implementation("io.github.bluetape4k.image:bluetape4k-images-vips-java21:${version}")
+}
+
+import io.bluetape4k.images.vips.VipsImage
+import io.bluetape4k.images.vips.VipsRuntime
+import io.bluetape4k.images.vips.java21.JVipsRuntime
+import io.bluetape4k.images.vips.java21.vipsImageOf as jvipsImageOf
+import java.nio.file.Path
+
+val runtime: VipsRuntime = JVipsRuntime
+val loadImage: (Path) -> VipsImage = { path -> jvipsImageOf(path) }
+runtime.init(concurrency = 4, maxPixels = 150_000_000L)
+```
+
+Install the native prerequisite on macOS before running either provider:
+
+```bash
+brew install vips
+```
+
+The examples below assume that `runtime` and `loadImage` from one selected
+adapter are in scope. Initialize the runtime once during application startup
+and close it only from a JVM shutdown hook.
+
+### Load Image with the Selected Backend
 
 ```kotlin
 import io.bluetape4k.images.vips.*
 import java.nio.file.Paths
 import kotlin.use
 
-// Initialize libvips runtime (once per process)
-val runtime = vipsRuntimeOf()
-runtime.init(concurrency = 4, maxPixels = 150_000_000L)
-
 // Load and process image
-vipsImageOf(Paths.get("input.jpg")).use { image ->
+loadImage(Paths.get("input.jpg")).use { image ->
     println("Width: ${image.width}, Height: ${image.height}, Bands: ${image.bands}")
     
     // Resize
@@ -127,7 +182,7 @@ Runtime.getRuntime().addShutdownHook(Thread { runtime.shutdown() })
 import io.bluetape4k.images.vips.*
 import java.nio.file.Paths
 
-vipsImageOf(Paths.get("photo.jpg")).use { image ->
+loadImage(Paths.get("photo.jpg")).use { image ->
     // Thumbnail (maintain aspect ratio, fit to 800px)
     val thumbnail = image.thumbnail(800)
     
@@ -148,7 +203,7 @@ import io.bluetape4k.images.vips.coroutines.*
 import java.nio.file.Paths
 
 suspend fun processImageAsync(inputPath: String) {
-    vipsImageOf(Paths.get(inputPath)).use { image ->
+    loadImage(Paths.get(inputPath)).use { image ->
         val thumbnail = image.thumbnail(400)
         
         // Suspend encoding (runs on Dispatchers.IO)
@@ -183,7 +238,7 @@ import java.nio.file.StandardOpenOption.CREATE
 import java.nio.file.StandardOpenOption.TRUNCATE_EXISTING
 import java.nio.file.StandardOpenOption.WRITE
 
-vipsImageOf(Paths.get("photo.jpg")).use { image ->
+loadImage(Paths.get("photo.jpg")).use { image ->
     // Caller-owned BufferedSink: flushed, not closed by the helper.
     File("thumb.webp").outputStream().asSink().buffered().use { sink ->
         image.thumbnail(800).use { thumb ->
@@ -213,7 +268,7 @@ For local large files, prefer backend `Path` entry points first. Use Okio sinks 
 ```kotlin
 import io.bluetape4k.images.vips.*
 
-vipsImageOf(Paths.get("large.jpg")).use { image ->
+loadImage(Paths.get("large.jpg")).use { image ->
     // Crop region
     val cropped = image.crop(left = 100, top = 50, width = 400, height = 300)
     
@@ -231,7 +286,7 @@ vipsImageOf(Paths.get("large.jpg")).use { image ->
 import io.bluetape4k.images.vips.*
 
 try {
-    val image = vipsImageOf(Paths.get("image.jpg"))
+    val image = loadImage(Paths.get("image.jpg"))
     val bytes = image.toBytes(VipsImageFormat.WEBP)
 } catch (e: VipsDecodeException) {
     // Image file is corrupted or unsupported format
@@ -257,13 +312,13 @@ try {
 
 ```kotlin
 // GOOD: Resource cleanup
-vipsImageOf(path).use { image ->
+loadImage(path).use { image ->
     val resized = image.resize(640, 480)
     resized.close()
 }
 
 // BAD: Resource leak
-val image = vipsImageOf(path)  // Native memory allocated
+val image = loadImage(path)  // Native memory allocated
 val resized = image.resize(640, 480)  // Both leak if not closed
 ```
 
@@ -292,19 +347,18 @@ Do NOT register `VipsRuntime.shutdown()` as a `@PreDestroy` bean method. Spring 
 
 ```kotlin
 // GOOD: JVM shutdown hook
-Runtime.getRuntime().addShutdownHook(Thread { vipsRuntime.shutdown() })
+Runtime.getRuntime().addShutdownHook(Thread { runtime.shutdown() })
 
 // BAD: Spring @PreDestroy (fails with devtools reload)
 @Bean
 fun vipsRuntimeBean(): VipsRuntime {
-    val runtime = vipsRuntimeOf()
     runtime.init()
     return runtime
 }
 
 @PreDestroy
 fun shutdownVips() {  // DON'T DO THIS
-    vipsRuntime.shutdown()
+    runtime.shutdown()
 }
 ```
 
@@ -348,12 +402,10 @@ This module provides only the API layer. For actual image processing, depend on 
 
 ```kotlin
 dependencies {
-    api("io.github.bluetape4k.image:bluetape4k-images-vips-api:${version}")
-    
     // Choose ONE implementation:
-    runtimeOnly("io.github.bluetape4k.image:bluetape4k-images-vips-java21:${version}")  // JVips (JDK 25+; legacy artifact name)
+    implementation("io.github.bluetape4k.image:bluetape4k-images-vips-java21:${version}")  // JVips (JDK 25+; legacy artifact name)
     // OR
-    runtimeOnly("io.github.bluetape4k.image:bluetape4k-images-vips-java25:${version}")  // vips-ffm (Java 25+)
+    implementation("io.github.bluetape4k.image:bluetape4k-images-vips-java25:${version}")  // vips-ffm (Java 25+)
 }
 ```
 
