@@ -87,7 +87,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: gradle/actions/wrapper-validation@v6.4.1
+      - uses: gradle/actions/wrapper-validation@v6.5.0
 
   changes:
     name: Detect changed modules
@@ -245,7 +245,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: ${{ github.event_name == 'pull_request' }}
@@ -286,7 +286,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: ${{ github.event_name == 'pull_request' }}
@@ -318,7 +318,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -364,7 +364,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -423,7 +423,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -473,7 +473,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -527,7 +527,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -558,7 +558,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -608,7 +608,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -658,7 +658,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -711,7 +711,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -763,7 +763,7 @@ jobs:
           distribution: ${{ env.JAVA_DISTRIBUTION }}
       - name: Install libvips
         run: sudo apt-get update && sudo apt-get install -y libvips-dev
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -846,7 +846,7 @@ jobs:
           distribution: ${{ env.JAVA_DISTRIBUTION }}
       - name: Install libvips
         run: sudo apt-get update && sudo apt-get install -y libvips-dev
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -893,7 +893,7 @@ jobs:
           distribution: ${{ env.JAVA_DISTRIBUTION }}
       - name: Install libvips
         run: sudo apt-get update && sudo apt-get install -y libvips-dev
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
@@ -945,7 +945,7 @@ jobs:
           distribution: ${{ env.JAVA_DISTRIBUTION }}
       - name: Install libvips
         run: sudo apt-get update && sudo apt-get install -y libvips-dev
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           gradle-version: wrapper
           cache-read-only: true
